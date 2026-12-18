@@ -1,6 +1,6 @@
 id: io.github.schwarzen.colormydesktop
 runtime: org.gnome.Platform
-runtime-version: '49' # GNOME ver
+runtime-version: '51' # GNOME ver
 sdk: org.gnome.Sdk
 command: color-my-desktop
 
