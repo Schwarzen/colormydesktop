@@ -13,7 +13,6 @@ import glob
 from gi.repository import Gtk, Adw, Gdk, GLib, Gio
 from colormydesktop.mockup import InteractiveMockup
 from .dialogs import DialogMixin
-from .advancedpref import AdvancedMixin
 from colormydesktop.css import BASE_STYLE_SHEET
 from colormydesktop.broker import broker
 
@@ -38,7 +37,7 @@ else:
     PYTHON_DIR = os.path.expanduser("~/.local/bin/colormydesktop")
 
 
-class ThemeManager(Adw.ApplicationWindow, DialogMixin, AdvancedMixin):
+class ThemeManager(Adw.ApplicationWindow, DialogMixin):
     def __init__(self, ui_context=None, **kwargs):
         # Explicitly skip passing kwargs to Adw.ApplicationWindow if initialized as a headless engine
         super().__init__(**kwargs)
@@ -49,7 +48,7 @@ class ThemeManager(Adw.ApplicationWindow, DialogMixin, AdvancedMixin):
         self._ui_instance = None
         self.portal_widgets = {}
         self.color_entries = {}
-        self.last_manually_enterd_zen_path = ""
+        self.last_manually_entered_zen_path = ""
         self.current_colors = {}
         self.status_labels = {}
 
@@ -1653,12 +1652,9 @@ class ThemeManager(Adw.ApplicationWindow, DialogMixin, AdvancedMixin):
         gnome_path = self.get_path_argument("~/.local/share/themes")
         #  Dynamic Zen path
         # Get the actual path string first (falling back to the default glob if not set)
-        current_zen_val = getattr(
-            self, "last_manually_entered_zen_path", "~/.zen/*/chrome"
-        )
-
+        current_zen_val = self.last_manually_entered_zen_path
         # Pass that VALUE to get_path_argument
-        zen_path = self.get_path_argument(current_zen_val)
+        zen_path = self.get_path_argument("~/.zen/*/chrome")
         vesktop_path = self.get_path_argument("~/.config/vesktop/themes")
         gtk4_path = self.get_path_argument("~/.config/gtk-4.0")
         papirus_path = self.get_path_argument("~/.local/share/icons")

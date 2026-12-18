@@ -61,7 +61,7 @@ class ContextBroker:
         # Read/Write from the class scope directly using self.__class__
         cls = self.__class__
         if cls._gnome_manager is None:
-            from colormydesktop.gnomeoptions import GnomeThemeConfig
+            from colormydesktop.gnome_options import GnomeThemeConfig
 
             cls._gnome_manager = GnomeThemeConfig(self)
         return cls._gnome_manager
@@ -72,7 +72,7 @@ class ContextBroker:
         # Read/Write from the class scope directly using self.__class__
         cls = self.__class__
         if cls._nautilus_manager is None:
-            from colormydesktop.nautilusoptions import NautilusThemeConfig
+            from colormydesktop.nautilus_options import NautilusThemeConfig
 
             cls._nautilus_manager = NautilusThemeConfig(self)
         return cls._nautilus_manager

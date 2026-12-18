@@ -3,7 +3,6 @@ import os
 import json
 import sys
 from colormydesktop.mockup import InteractiveMockup
-from colormydesktop.advancedpref import AdvancedMixin
 from colormydesktop.dialogs import DialogMixin
 from colormydesktop.functions import ThemeManager
 from colormydesktop.broker import broker
