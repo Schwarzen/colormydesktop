@@ -179,5 +179,16 @@
     <color type="primary" scheme_preference="light">#81745e</color>
     <color type="primary" scheme_preference="dark">#464646</color>
   </branding>
+
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </recommends>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
   
 </component>
